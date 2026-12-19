@@ -1,0 +1,44 @@
+# Local tools, build output and developer state
+/.local/
+/.tools/
+node_modules/
+dist/
+test-results/
+playwright-report/
+coverage/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+*.log
+*.zip
+
+# Unrelated local project, annotations, screenshots and provider receipts
+/planner/
+/evaluation/private/
+/evaluation/artifacts/
+/evaluation/runs/
+/evaluation/candidate-manifest.json
+*.jsonl
+*.csv
+*.sqlite*
+*.db
+*feedback*.json
+*reviews*.json
+
+# Credentials and local service configuration
+.env*
+*.env
+.oci/
+.aws/
+.ssh/
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+*.keystore
+*.local.*
+credentials*
+secrets.*
