@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; frame-src https://www.youtube-nocookie.com/embed/; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Stay Focused · Review candidates</title>
+<style>
+:root{font:16px Calibri,system-ui,sans-serif;color:#18251f;background:#f4f6f2;--green:#215b43;--border:#dbe2d9}
+*{box-sizing:border-box}body{margin:0}header,main,.footer-inner{max-width:1120px;margin:auto;padding:18px 24px}
+header{padding-bottom:0}h1{font-size:25px;margin:5px 0}h2{font-size:22px;line-height:1.3;margin:10px 0}
+p{line-height:1.45;color:#506057;margin:8px 0}.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:#3b6953}
+.bar,.nav,.heading-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.heading-row{justify-content:space-between}
+.bar{padding:12px 0;border-bottom:1px solid var(--border)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.card{background:#fff;padding:20px;border:1px solid var(--border);border-radius:12px;min-width:0}
+.preview-card{position:sticky;top:16px}.preview-bar{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:12px 0 8px}
+#toggle-preview,#video-evidence{font-size:12px;min-height:32px;padding:6px 9px}
+#video-frame{width:100%;aspect-ratio:16/9;min-height:200px;background:#101713;border-radius:8px;overflow:hidden}
+#video-frame[data-format=short]{height:clamp(200px,48vh,420px);aspect-ratio:auto}
+#video-frame iframe{display:block;border:0;width:100%;height:100%;min-height:200px}
+.preview-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}
+#source{font-size:12px}#preview-note{font-size:12px;margin:6px 0}.preview-card #channel{font-size:14px;margin:4px 0}
+label,.field-label{display:block;font-weight:600;margin:12px 0 6px}
+input,select,textarea,button{font:inherit;border:1px solid #bccabd;border-radius:6px;padding:9px}
+input,select,textarea{width:100%;background:white}button{cursor:pointer;background:var(--green);color:#fff;min-height:40px}
+button.secondary{background:white;color:var(--green)}button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #7aa78e;outline-offset:2px}
+a{color:var(--green)}.muted{font-size:12px;color:#637468}.tag{display:inline-block;font-size:12px;background:#edf3ed;padding:4px 8px;border-radius:5px}
+#description{white-space:pre-wrap;max-height:250px;overflow:auto;font-size:14px;line-height:1.5;padding-top:8px;overflow-wrap:anywhere}
+#format-note{font-size:12px;margin:10px 0}details{margin-top:14px}summary{cursor:pointer}
+.decision{font-size:28px;font-weight:700;margin:6px 0}.decision[data-action=block]{color:#8a4329}.decision[data-action=allow]{color:var(--green)}.decision[data-action=review]{color:#715622}
+.reason{font-size:14px;min-height:40px;margin:5px 0 12px}.recommendation{border-bottom:1px solid #e3e9df;margin-bottom:12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.fit-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fit-fields select{font-size:13px;padding:8px}.fit-fields label{font-size:13px}
+#focus-profile{font-size:13px;margin:10px 0}#use-suggestion{font-size:13px;margin:8px 0;min-height:34px}#policy-note{font-size:12px}
+.choice{background:#fff;color:#43564a;text-align:left;display:flex;align-items:center;gap:7px;min-height:39px;padding:7px 9px;font-size:14px}
+.choice[aria-pressed=true]{background:#e7f1e9;border:2px solid var(--green);color:#163c2c;padding:6px 8px;font-weight:700}
+kbd{font:11px system-ui,sans-serif;background:#f2f5ef;border:1px solid #dce4d8;border-radius:4px;padding:2px 5px;color:#536b5b;white-space:nowrap}
+#evidence{font-size:14px;padding:8px}#evidence-note{font-size:12px;line-height:1.3;margin-top:6px}
+#split,#queue{width:auto;max-width:100%;font-size:14px}#counter{font-size:13px;font-variant-numeric:tabular-nums;margin-left:auto}
+progress{width:100%;height:5px;accent-color:var(--green);display:block;margin-top:10px;border:0}
+#reviewer{max-width:220px}#settings,#help{margin:0;position:relative;font-size:13px}
+.popover{position:absolute;z-index:3;right:0;top:28px;width:310px;padding:16px;background:#fff;border:1px solid var(--border);border-radius:9px;box-shadow:0 8px 25px #18251f17}
+.popover label{margin-top:0}.popover p{font-size:13px}.shortcut-line{display:flex;justify-content:space-between;gap:10px;margin:9px 0}
+input[type=checkbox]{width:auto;margin-right:6px}#export{font-size:13px;padding:7px 10px;min-height:35px}
+main{padding-bottom:150px}.action-footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);z-index:2;box-shadow:0 -4px 18px #18251f06}
+.footer-inner{padding-top:12px;padding-bottom:12px}.action-row{display:flex;align-items:center;justify-content:space-between;gap:14px}.action-row .nav{flex-wrap:nowrap}
+#save{min-width:220px;font-weight:700}#status{font-size:13px;min-height:19px;margin:7px 0 0;color:var(--green)}
+#draft-status{font-size:11px;color:#637468;margin-left:8px}#undo{font-size:13px;min-height:34px;padding:6px 10px}
+#empty{padding:42px;text-align:center}#empty p{max-width:520px;margin:12px auto}#empty .nav{justify-content:center}
+#export-panel{margin-top:18px;background:#fff;border:1px solid var(--border);padding:16px;border-radius:8px}
+#export-content{min-height:170px;font:12px monospace}.legend{font-size:12px;color:#637468;margin:10px 0 0}
+[hidden]{display:none!important}
+@media(max-width:760px){header,main,.footer-inner{padding-left:16px;padding-right:16px}.grid{grid-template-columns:1fr}.card{padding:16px}h1{font-size:22px}.bar{gap:7px}#counter{margin-left:0;width:100%}.action-row{align-items:stretch;flex-wrap:wrap;gap:8px}.action-row .nav{flex:1}.action-row .nav:last-child{justify-content:flex-end}#save{min-width:0;flex:1}#draft-status{display:none}main{padding-bottom:170px}.popover{position:fixed;top:75px;right:16px;left:16px;width:auto}.reason{min-height:0}#description{max-height:190px}}
+@media(min-width:680px) and (max-width:760px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.card{padding:12px}.choice{font-size:12px}.fit-fields{grid-template-columns:1fr}}
+@media(max-width:679px),(max-height:640px){.preview-card{position:static}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .12s,border-color .12s}}
+</style>
+<header>
+  <div class="heading-row">
+    <div><div class="eyebrow">Stay Focused / Video review</div><h1>Check the suggestion. Keep moving.</h1></div>
+    <div class="nav">
+      <details id="help"><summary>Keyboard shortcuts</summary><div class="popover">
+        <div class="shortcut-line"><span>Confirm &amp; next</span><kbd>⌘ / Ctrl + Enter</kbd></div>
+        <div class="shortcut-line"><span>Choose content type</span><kbd>1–9, 0</kbd></div>
+        <div class="shortcut-line"><span>Podcast / interview</span><kbd>P</kbd></div>
+        <div class="shortcut-line"><span>Review later</span><kbd>S</kbd></div>
+        <div class="shortcut-line"><span>Previous / next</span><kbd>← / →</kbd></div>
+        <div class="shortcut-line"><span>Undo confirmation</span><kbd>U</kbd></div>
+        <p>Single-key shortcuts work outside text fields and dropdowns.</p>
+        <label><input id="shortcuts" type="checkbox" checked>Enable single-key shortcuts</label>
+      </div></details>
+      <details id="settings"><summary>Reviewer</summary><div class="popover"><label for="reviewer">Your name or alias</label><input id="reviewer" placeholder="Entered once" maxlength="80"><p>Reviews stay on this browser. The video player connects to YouTube.</p></div></details>
+      <button id="export" class="secondary">Export reviews</button>
+    </div>
+  </div>
+  <p id="focus-profile"></p>
+  <div class="bar">
+    <select id="split" aria-label="Video set"></select>
+    <select id="queue" aria-label="Review queue">
+      <option value="pending">To review</option><option value="later">Review later</option><option value="reviewed">Confirmed</option><option value="all">All videos</option>
+    </select>
+    <span id="counter"></span>
+  </div>
+  <progress id="progress" aria-label="Confirmed videos"></progress>
+</header>
+<main>
+  <div id="workspace" class="grid">
+    <section class="card preview-card">
+      <span id="case-meta" class="tag"></span>
+      <h2 id="title" tabindex="-1"></h2><p id="channel"></p>
+      <div class="preview-bar"><span class="field-label">Watch here</span><button id="toggle-preview" class="secondary" aria-pressed="true">Hide video</button></div>
+      <div id="video-frame" aria-label="Current video preview"></div>
+      <p id="preview-note" class="muted"></p>
+      <div class="preview-tools"><button id="video-evidence" class="secondary">I checked the video</button><a id="source" target="_blank" rel="noopener noreferrer">Open on YouTube ↗</a></div>
+      <p id="format-note" class="muted"></p>
+      <p class="muted">Under 1 minute? Likely a Short / reel. Check its format; length alone is a clue.</p>
+      <details id="description-details"><summary>Public description</summary><div id="description"></div></details>
+    </section>
+    <section class="card">
+      <div class="recommendation">
+        <span class="eyebrow" id="recommendation-label">Suggested decision</span>
+        <div id="decision" class="decision"></div><p id="reason" class="reason"></p>
+      </div>
+      <button id="use-suggestion" class="secondary" hidden>Use updated suggestion</button>
+      <span id="category-label" class="field-label">Content type · correct if needed</span>
+      <div id="category-choices" class="choices" role="group" aria-labelledby="category-label"></div>
+      <select id="category" hidden aria-label="Selected category" tabindex="-1">
+        <option value="technical_tutorial">Practical tutorial</option><option value="technical_talk">Practitioner info / session</option><option value="conference_session">Conference / keynote</option><option value="launch_announcement">Product launch</option><option value="technical_interest">Tech curiosity / history</option><option value="podcast">Podcast / interview</option><option value="news">News / commentary</option><option value="entertainment">Entertainment / food</option><option value="shorts">Short / reel</option><option value="other">Other off-topic</option><option value="uncertain">Cannot determine</option>
+      </select>
+      <div class="fit-fields">
+        <div><label for="source-type">Source</label><select id="source-type"><option value="technical">Technical / practitioner</option><option value="general">General / news</option><option value="uncertain">Not clear</option></select></div>
+        <div><label for="topic-fit">Topic match</label><select id="topic-fit"><option value="in_field">In my field</option><option value="adjacent">Adjacent topic</option><option value="outside">Outside my work topics</option><option value="uncertain">Not clear</option></select></div>
+      </div>
+      <p id="policy-note" class="muted">Podcasts are blocked during work, including AI and technical episodes.</p>
+      <label for="evidence">What did you check?</label>
+      <select id="evidence">
+        <option value="metadata_only">Title, channel &amp; description only</option><option value="video_viewed">I checked the video content</option><option value="transcript_reviewed">I checked its transcript</option><option value="format_verified">I verified it is a Short / reel</option>
+      </select>
+      <p id="evidence-note"></p>
+      <details id="extra"><summary>Optional format &amp; privacy checks</summary>
+        <label for="format">Video format · only if you checked it</label>
+        <select id="format"><option value="unknown">Not checked</option><option value="standard">Regular video verified</option><option value="short">Short / reel verified</option></select>
+        <details><summary>Privacy clearance for a future cloud run</summary>
+          <label for="names">Personal names to mask (one per line)</label><textarea id="names" rows="3"></textarea>
+          <label><input id="privacy" type="checkbox">I checked the public metadata for personal information. The listed names plus email, phone, address, URL, and identifier masking are sufficient for this case.</label>
+        </details>
+      </details>
+    </section>
+  </div>
+  <section id="empty" class="card" hidden><h2 id="empty-title"></h2><p id="empty-description"></p><div class="nav"><button id="show-later" class="secondary">Review deferred videos</button><button id="show-pending" class="secondary">Back to remaining videos</button><button id="show-all" class="secondary">Browse all videos</button><button id="export-empty">Export reviews</button></div></section>
+  <p class="legend">Local suggestions are drafts. Only your confirmations count as reviews.</p>
+  <details id="export-panel" hidden><summary>Review export</summary><p class="muted">If the download does not start, copy this review file. Unconfirmed drafts are excluded.</p><textarea id="export-content" aria-label="Review export JSON" readonly></textarea></details>
+</main>
+<footer class="action-footer"><div class="footer-inner">
+  <div class="action-row">
+    <div class="nav"><button id="previous" class="secondary" aria-label="Previous video">←</button><button id="next" class="secondary" aria-label="Next video">→</button><button id="undo" class="secondary" disabled>Undo</button><span id="draft-status">Drafts save automatically</span></div>
+    <div class="nav"><button id="skip" class="secondary">Review later <kbd>S</kbd></button><button id="save" aria-keyshortcuts="Meta+Enter Control+Enter">Confirm &amp; next <kbd>⌘ ↵</kbd></button></div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+</div></footer>
+<script id="data" type="application/json">__CANDIDATES__</script>
+<script>
+'use strict';
+const dataset=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id);
+const key='stay-focused-human-review:'+dataset.dataset_sha256;
+let saved={},original='';
+try {original=localStorage.getItem(key)||'';saved=JSON.parse(original||'{}')} catch {}
+let reviews=saved.reviews||{},drafts=saved.drafts||{},exposures=saved.exposures||{},history=saved.history||[];
+let deferred=saved.deferred||{},undo=saved.undo||null;
+let showPreview=saved.showPreview!==false,previewCaseId=null;
+let selected=[],index=0,current=null,shownSuggestion=null,lastSaveTime=0,focusEdited=false;
+const policyVersion=dataset.focus_policy_version||'youtube-focus-v3';
+$('focus-profile').textContent='Work focus: '+(dataset.focus_profile||'AI, agents, software development and cloud.');
+const categories=[
+ ['technical_tutorial','Practical tutorial','1'],['technical_talk','Practitioner info / session','2'],['conference_session','Conference / keynote','3'],['launch_announcement','Product launch','9'],
+ ['technical_interest','Tech curiosity / history','0'],['podcast','Podcast / interview','P'],['news','News / commentary','4'],['entertainment','Entertainment / food','5'],['shorts','Short / reel','6'],['other','Other off-topic','7'],['uncertain','Cannot determine','8']
+];
+const choiceButtons=categories.map(([value,label,hotkey])=>{
+  const button=document.createElement('button');button.type='button';button.className='choice';button.id='choice-'+value;
+  button.setAttribute('aria-pressed','false');button.setAttribute('aria-keyshortcuts',hotkey);
+  const shortcut=document.createElement('kbd');shortcut.textContent=hotkey;
+  const name=document.createElement('span');name.textContent=label;button.append(shortcut,name);
+  button.onclick=()=>chooseCategory(value);$('category-choices').append(button);return button;
+});
+$('reviewer').value=saved.reviewer||'';
+$('shortcuts').checked=saved.shortcutKeys!==false;
+for(const split of ['all','development','holdout']){
+  const count=split==='all'?dataset.cases.length:dataset.cases.filter(c=>c.split===split).length;
+  if(count){const option=document.createElement('option');option.value=split;option.textContent=({all:'All videos',development:'Batch 1',holdout:'Batch 2'})[split]+' · '+count;$('split').append(option)}
+}
+if(saved.workspaceMode==='assisted'&&[...$('split').options].some(o=>o.value===saved.position?.split))$('split').value=saved.position.split;
+if(['pending','later','reviewed','all'].includes(saved.queue))$('queue').value=saved.queue;
+else $('queue').value='pending';
+// Preserve the current video when upgrading the previous interface.
+if(!saved.queue&&saved.position?.id&&reviews[saved.position.id]?.annotation)$('queue').value='all';
+
+function splitCases(){return dataset.cases.filter(c=>$('split').value==='all'||c.split===$('split').value)}
+function queued(c,filter=$('queue').value){
+  const confirmed=!!reviews[c.id]?.annotation;
+  return filter==='all'||(filter==='reviewed'?confirmed:filter==='later'?!!deferred[c.id]&&!confirmed:!confirmed&&!deferred[c.id]);
+}
+function selectQueue(preferred){
+  selected=splitCases().filter(c=>queued(c));
+  index=preferred?selected.findIndex(c=>c.id===preferred):-1;
+  if(index<0)index=0;
+}
+selectQueue(saved.position?.id);
+function persist(){
+  try{
+    if(original&&!localStorage.getItem(key+':before-assisted-review'))localStorage.setItem(key+':before-assisted-review',original);
+    if(original&&saved.version!==5&&!localStorage.getItem(key+':before-focus-v2'))localStorage.setItem(key+':before-focus-v2',original);
+    localStorage.setItem(key,JSON.stringify({version:5,workspaceMode:'assisted',reviewer:$('reviewer').value,reviews,drafts,exposures,history,deferred,undo,showPreview,shortcutKeys:$('shortcuts').checked,queue:$('queue').value,position:{split:$('split').value,id:current?.id}}));
+    $('draft-status').textContent='All changes saved locally';return true;
+  }catch{$('draft-status').textContent='Storage unavailable · export before closing';return false}
+}
+function actionFor(category,sourceType=$('source-type').value,topicFit=$('topic-fit').value){
+  if(['news','entertainment','other','shorts','technical_interest','podcast'].includes(category)||topicFit==='outside')return 'block';
+  if(underOneMinute()&&$('format').value!=='standard')return 'review';
+  return ['technical_tutorial','technical_talk','conference_session','launch_announcement'].includes(category)&&sourceType==='technical'&&['in_field','adjacent'].includes(topicFit)?'allow':'review';
+}
+function underOneMinute(){const seconds=current?.metadata.duration_seconds;return typeof seconds==='number'&&Number.isFinite(seconds)&&seconds>0&&seconds<60}
+const actionLabels={allow:'Allow this video',block:'Block this video',review:'Needs a closer look'};
+function values(){return {category:$('category').value,source_type:$('source-type').value,topic_fit:$('topic-fit').value,focus_review:focusEdited,evidence:$('evidence').value,format_status:$('format').value,privacy:{reviewed:$('privacy').checked,redact_names:$('names').value.split('\n').map(x=>x.trim()).filter(Boolean)}}}
+function draft(){if(!current)return;drafts[current.id]=values();persist()}
+function chooseCategory(value){if(!current||$('category').disabled)return;$('category').value=value;focusEdited=true;updateDecision();draft()}
+function rememberSuggestion(s){
+  const previous=exposures[current.id];
+  if(s&&previous?.source!==s.source)exposures[current.id]={...s,shown_at:new Date().toISOString(),...(previous?{previous_suggestions:[previous]}:{})};
+}
+function stopPreview(){
+  // Removing the frame stops its playback and all activity when moving on.
+  $('video-frame').replaceChildren();previewCaseId=null;
+}
+function renderPreview(){
+  const c=current,valid=c&&/^[A-Za-z0-9_-]{11}$/.test(c.video_id||'');
+  $('toggle-preview').textContent=showPreview?'Hide video':'Show video';
+  $('toggle-preview').setAttribute('aria-pressed',String(showPreview));
+  $('video-frame').hidden=!showPreview||!valid;
+  $('video-evidence').disabled=!showPreview||!valid;
+  $('preview-note').textContent=!showPreview?'Video hidden. You can still review the metadata.':!valid?'Preview unavailable. Use the source link if needed.':'Press Play to preview. If YouTube cannot play it here, use Open on YouTube.';
+  if(!showPreview||!valid){stopPreview();return}
+  if(previewCaseId===c.id)return;
+  stopPreview();previewCaseId=c.id;
+  $('video-frame').dataset.format=c.format_status==='short'||c.surface==='shorts'?'short':'standard';
+  const frame=document.createElement('iframe');
+  frame.title='Video review: '+(c.metadata.title||'YouTube video');
+  // Only an independently validated ID enters this fixed YouTube embed URL.
+  frame.src='https://www.youtube-nocookie.com/embed/'+c.video_id+'?autoplay=0&playsinline=1&controls=1&rel=0';
+  frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
+  $('video-frame').append(frame);
+}
+$('toggle-preview').onclick=()=>{showPreview=!showPreview;renderPreview();persist()};
+$('video-evidence').onclick=()=>{
+  if(!current)return;$('evidence').value='video_viewed';updateDecision();draft();
+  $('status').textContent='Video evidence selected. Check the decision, then confirm.';
+};
+function updateDecision(){
+  if(!current)return;
+  const a=reviews[current.id]?.annotation,legacy=a&&a.policy_version!==policyVersion&&!focusEdited;
+  const category=$('category').value,action=legacy?a.action:actionFor(category);
+  $('decision').textContent=actionLabels[action];$('decision').dataset.action=action;
+  const corrected=shownSuggestion&&(category!==shownSuggestion.category||$('source-type').value!==shownSuggestion.source_type||$('topic-fit').value!==shownSuggestion.topic_fit);
+  $('recommendation-label').textContent=legacy?'Your saved decision · earlier policy':corrected?'Your correction':shownSuggestion?'Suggested decision':'Your saved decision';
+  $('reason').textContent=legacy?'Your saved review is preserved. Use the updated suggestion to review its work fit.':corrected?'The decision uses the content type, source and fit with your work.':shownSuggestion?.reason||'Your previous assessment is filled in. Change it only if needed.';
+  const format=$('format').value;
+  $('format-note').textContent=format==='short'?'Short detected · always blocked':format==='standard'?'Regular video verified':underOneMinute()?'Under 1 minute · likely a Short / reel · check format before allowing':'Format not checked · optional for a quick review';
+  if(!legacy&&action==='review'&&underOneMinute()&&format!=='standard')$('reason').textContent='Under one minute: likely a Short / reel. Verify the format under Optional checks before allowing it. The content label stays separate.';
+  if(!legacy&&underOneMinute()&&format==='standard')$('reason').textContent='Regular video format is verified. The decision uses the content type, source and fit with your work.';
+  const suggestion=dataset.suggestions[current.id];
+  $('use-suggestion').hidden=!suggestion||(!legacy&&!corrected);
+  $('use-suggestion').textContent='Use suggestion: '+(categories.find(c=>c[0]===suggestion?.category)?.[1]||'Cannot determine');
+  $('evidence-note').textContent=$('evidence').value==='metadata_only'?'Quick metadata check. Video and transcript checks are counted separately.':'This evidence choice applies only to this video.';
+  $('save').textContent=(reviews[current.id]?.annotation?'Save & next':'Confirm & next')+'  ⌘ / Ctrl ↵';
+  choiceButtons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(category===categories[i][0]));button.disabled=$('category').disabled});
+}
+function updateProgress(){
+  const all=splitCases(),count=all.filter(c=>reviews[c.id]?.annotation).length,later=all.filter(c=>queued(c,'later')).length;
+  const counts={pending:all.filter(c=>queued(c,'pending')).length,later,reviewed:count,all:all.length};
+  const labels={pending:'To review',later:'Review later',reviewed:'Confirmed',all:'All videos'};
+  [...$('queue').options].forEach(o=>o.textContent=labels[o.value]+' · '+counts[o.value]);
+  $('counter').textContent=count+' / '+all.length+' confirmed · '+(all.length-count)+' left';
+  $('progress').max=all.length;$('progress').value=count;
+  $('progress').setAttribute('aria-valuetext',count+' of '+all.length+' confirmed');
+  return {all:all.length,count,later,pending:counts.pending};
+}
+function render(){
+  current=selected[index]||null;
+  renderPreview();
+  const progress=updateProgress();
+  $('workspace').hidden=!current;$('empty').hidden=!!current;
+  $('save').disabled=!current;$('skip').disabled=!current;$('undo').disabled=!undo;
+  $('previous').disabled=!current||index===0;$('next').disabled=!current||index===selected.length-1;
+  $('status').textContent='';
+  if(!current){
+    $('empty-title').textContent=progress.count===progress.all?'This set is complete':$('queue').value==='pending'?'You’ve reached the end of this queue':'No videos in this queue';
+    $('empty-description').textContent=progress.count===progress.all?'Export your reviews, or switch datasets to continue.':progress.later?progress.later+(progress.later===1?' video is':' videos are')+' waiting in Review later. You can return to them when ready.':'Choose another queue to keep reviewing.';
+    $('show-later').hidden=progress.later===0;$('show-pending').hidden=progress.pending===0;
+    persist();return;
+  }
+  const c=current,r=reviews[c.id]||{},a=r.annotation||{},d=drafts[c.id];
+  shownSuggestion=a.category?null:dataset.suggestions[c.id];
+  focusEdited=d?.focus_review||!a.category||a.policy_version===policyVersion;
+  rememberSuggestion(shownSuggestion);
+  $('case-meta').textContent=c.id+' · '+c.split;
+  $('title').textContent=c.metadata.title||'(Missing title)';$('channel').textContent=c.metadata.channel;
+  $('description').textContent=c.metadata.description||'No public description available. You can use the title or open the source.';$('source').href=c.source_url;
+  $('category').value=d?.category||a.category||shownSuggestion?.category||'uncertain';
+  $('source-type').value=d?.source_type||a.source_type||shownSuggestion?.source_type||'uncertain';
+  $('topic-fit').value=d?.topic_fit||a.topic_fit||shownSuggestion?.topic_fit||'uncertain';
+  $('evidence').value=d?.evidence||a.evidence||'metadata_only';
+  $('format').value=d?.format_status||r.format_status||c.format_status;
+  const privacy=d?.privacy||r.privacy||c.privacy||{};
+  $('privacy').checked=privacy.reviewed===true;$('names').value=(privacy.redact_names||[]).join('\n');
+  const knownShort=c.format_status==='short'||c.surface==='shorts'||c.source_url.includes('/shorts/');
+  $('category').disabled=knownShort;$('format').disabled=knownShort;
+  if(knownShort){$('category').value='shorts';$('format').value='short'}
+  $('extra').open=false;updateDecision();persist();
+}
+function step(delta){if(!current)return;draft();index=Math.min(selected.length-1,Math.max(0,index+delta));render()}
+function switchQueue(filter){draft();$('queue').value=filter;selectQueue();render()}
+function afterAction(id){
+  const oldIndex=index,follow=selected[index+1]?.id;
+  selectQueue(follow);
+  if(!follow)index=Math.min(oldIndex,Math.max(0,selected.length-1));
+  render();
+  if(current){$('title').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+}
+$('previous').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('skip').onclick=()=>{
+  if(!current)return;
+  const id=current.id;draft();
+  if(reviews[id]?.annotation){step(1);$('status').textContent='Already confirmed. Your review is unchanged.';return}
+  deferred[id]=true;
+  // Even in All or Review later, moving the last item never silently wraps.
+  const follow=selected[index+1]?.id;
+  if($('queue').value==='later'&&!follow){current=null;selected=[];render();$('status').textContent='Kept for later. Nothing was confirmed.';return}
+  afterAction(id);$('status').textContent='Moved to Review later. Nothing was confirmed.';
+};
+$('split').onchange=()=>{draft();selectQueue();render()};
+$('queue').onchange=()=>{draft();selectQueue();render()};
+$('show-later').onclick=()=>switchQueue('later');$('show-pending').onclick=()=>switchQueue('pending');$('show-all').onclick=()=>switchQueue('all');
+$('reviewer').oninput=persist;$('shortcuts').onchange=persist;
+$('use-suggestion').onclick=()=>{
+  if(!current)return;shownSuggestion=dataset.suggestions[current.id];if(!shownSuggestion)return;
+  rememberSuggestion(shownSuggestion);$('category').value=shownSuggestion.category;
+  $('source-type').value=shownSuggestion.source_type;$('topic-fit').value=shownSuggestion.topic_fit;focusEdited=true;
+  updateDecision();draft();$('status').textContent='Updated suggestion filled in. Confirm when it looks right.';
+};
+for(const id of ['category','source-type','topic-fit','evidence','format','privacy'])$(id).onchange=()=>{
+  if(['category','source-type','topic-fit'].includes(id))focusEdited=true;
+  if(id==='evidence'&&$('evidence').value==='format_verified'&&$('category').value==='shorts')$('format').value='short';
+  updateDecision();draft();
+};
+$('names').oninput=draft;
+$('save').onclick=()=>{
+  if(!current||Date.now()-lastSaveTime<400)return;
+  const reviewer=$('reviewer').value.trim(),v=values(),r=reviews[current.id],id=current.id;
+  if(reviewer.length<2){$('settings').open=true;$('status').textContent='Enter your name or alias once under Reviewer.';$('reviewer').focus();return}
+  if(v.evidence==='format_verified'&&v.category!=='shorts'){$('status').textContent='Verifying a Short only supports the Short / reel category.';return}
+  if(v.format_status==='short'&&v.category!=='shorts'){$('status').textContent='Choose Short / reel as the category for this format.';return}
+  let formatEvidence=null;
+  if(v.format_status!=='unknown')formatEvidence=v.format_status===current.format_status?current.format_evidence:(v.format_status===r?.format_status?r.format_evidence:'human_verified_source_format');
+  const assistance=exposures[id]||r?.annotation?.assistance;
+  const legacy=r?.annotation&&r.annotation.policy_version!==policyVersion&&!focusEdited;
+  const annotation={category:v.category,action:legacy?r.annotation.action:actionFor(v.category),evidence:v.evidence,reviewed_at:new Date().toISOString()};
+  if(!legacy)Object.assign(annotation,{policy_version:policyVersion,source_type:v.source_type,topic_fit:v.topic_fit});
+  else if(r.annotation.policy_version)annotation.policy_version=r.annotation.policy_version;
+  if(assistance)annotation.assistance=assistance;
+  undo={id,split:$('split').value,queue:$('queue').value,previous:r||null,draft:v,deferred:!!deferred[id]};
+  if(r)history.push({...r,replaced_at:annotation.reviewed_at});
+  reviews[id]={id,annotation,format_status:v.format_status,format_evidence:formatEvidence,privacy:v.privacy};
+  delete drafts[id];delete deferred[id];lastSaveTime=Date.now();
+  if(!persist()){$('status').textContent='Review is in memory only. Export before closing.';return}
+  $('settings').open=false;$('help').open=false;
+  afterAction(id);$('status').textContent='Saved · '+actionLabels[annotation.action]+'. Undo is available.';
+};
+$('undo').onclick=()=>{
+  if(!undo)return;
+  draft();const previous=undo;
+  history.push({...reviews[previous.id],undone_at:new Date().toISOString()});
+  if(previous.previous)reviews[previous.id]=previous.previous;else delete reviews[previous.id];
+  drafts[previous.id]=previous.draft;
+  if(previous.deferred)deferred[previous.id]=true;else delete deferred[previous.id];
+  $('split').value=previous.split;$('queue').value=previous.queue;
+  // Reopen the restored review even if it does not belong in the former queue.
+  if(!queued(dataset.cases.find(c=>c.id===previous.id)))$('queue').value='all';
+  undo=null;lastSaveTime=0;selectQueue(previous.id);render();
+  $('status').textContent='Confirmation undone. Your changes are here as an unconfirmed draft.';
+};
+$('export').onclick=()=>{
+  draft();
+  const result={dataset_sha256:dataset.dataset_sha256,reviewer:$('reviewer').value.trim(),reviews:Object.values(reviews),history};
+  const text=JSON.stringify(result,null,2);$('export-panel').hidden=false;$('export-panel').open=true;$('export-content').value=text;
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.href=url;a.download='stay-focused-human-reviews.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('export-empty').onclick=()=>$('export').click();
+window.addEventListener('keydown',event=>{
+  if(event.isComposing)return;
+  if(event.repeat){if(event.key==='Enter')event.preventDefault();return}
+  const target=event.target,editable=target?.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target?.tagName);
+  if((event.metaKey||event.ctrlKey)&&event.key==='Enter'){
+    if(event.altKey)return;event.preventDefault();$('save').click();return;
+  }
+  if(! $('shortcuts').checked||editable||event.metaKey||event.ctrlKey||event.altKey)return;
+  let handled=true;
+  if(/^[0-9]$/.test(event.key))chooseCategory(categories.find(c=>c[2]===event.key)[0]);
+  else if(event.key.toLowerCase()==='p')chooseCategory('podcast');
+  else if(event.key.toLowerCase()==='s')$('skip').click();
+  else if(event.key.toLowerCase()==='u')$('undo').click();
+  else if(event.key==='ArrowLeft')step(-1);
+  else if(event.key==='ArrowRight')step(1);
+  else handled=false;
+  if(handled)event.preventDefault();
+});
+window.addEventListener('pagehide',()=>{draft();stopPreview()});
+window.addEventListener('pageshow',renderPreview);
+render();
+</script>
+</html>

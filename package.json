@@ -1,0 +1,30 @@
+{
+  "name": "stay-focused",
+  "version": "0.5.4",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "A local-first Chrome and Safari extension that redirects distractions back to your work.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:eval": "python3 -m unittest discover -s evaluation -t .",
+    "test:review": "node --test evaluation/review-ui.test.mjs",
+    "check": "node scripts/verify.mjs",
+    "test:browser": "node tests/browser/browser-smoke.mjs",
+    "test:youtube": "node tests/browser/youtube-smoke.mjs",
+    "test:news": "node tests/browser/work-news-smoke.mjs",
+    "package": "node scripts/package.mjs",
+    "build:safari": "node scripts/build-safari.mjs",
+    "package:safari": "node scripts/build-safari.mjs --app",
+    "test:webkit": "node tests/browser/webkit-smoke.mjs",
+    "test:chromium": "npm run test:browser && npm run test:news && npm run test:youtube",
+    "verify": "npm run check && npm test && npm run test:review && npm run test:eval && python3 -I security/test_merge.py",
+    "test:security": "python3 -I security/test_check.py && python3 -I security/review.py && python3 -I security/check.py --staged"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

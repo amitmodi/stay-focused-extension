@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Stay Focused</title>
+  <link rel="icon" href="icons/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="settings-page">
+  <div class="settings-shell">
+    <header class="settings-header"><div class="brand"><img src="icons/mark.svg" alt="">Stay Focused <span class="brand-divider" aria-hidden="true"></span><span class="muted">Settings</span></div><span class="status-pill" id="status"><span class="status-dot"></span><span id="status-label">Checking…</span></span></header>
+    <main class="settings-layout">
+      <aside class="settings-intro">
+        <h1>Blocking settings</h1>
+        <p>Choose which sites to block and what your work reminder says.</p>
+        <div class="intro-note"><strong>Applies to every visit.</strong><br>Keep Stay Focused enabled with access to the sites on your list.</div>
+      </aside>
+      <form id="settings-form">
+        <div class="permission-note" id="permission-note" hidden></div>
+        <fieldset id="settings-fields" disabled>
+          <section class="settings-section" aria-labelledby="focus-heading">
+            <h2 id="focus-heading">Task and reminder</h2>
+            <p class="section-description">Shown when you open a blocked site.</p>
+            <div class="field"><label class="field-label" for="focus">Current task (optional)</label><input id="focus" type="text" maxlength="160" autocomplete="off" placeholder="e.g. Finish the project proposal"></div>
+            <div class="field"><label class="field-label" for="reminder">Work reminder</label><textarea id="reminder" maxlength="240" rows="2" placeholder="Close this site and return to your task."></textarea></div>
+          </section>
+          <section class="settings-section" aria-labelledby="sites-heading">
+            <h2 id="sites-heading">Sites to block</h2>
+            <p class="section-description">Block the sites in each category, including subdomains and mobile versions.</p>
+            <div class="settings-card">
+              <div class="site-row"><span class="site-symbol linkedin" aria-hidden="true">in</span><span class="site-text"><span class="site-title">LinkedIn</span><span class="site-detail" id="linkedin-description">linkedin.com</span></span><label class="switch"><input type="checkbox" id="linkedin" aria-label="Block LinkedIn"><span class="switch-track"></span></label></div>
+              <div class="site-row"><span class="site-symbol youtube" aria-hidden="true">▶</span><span class="site-text"><span class="site-title">YouTube</span><span class="site-detail" id="youtube-description">Work videos only, or block everything</span></span><label class="switch"><input type="checkbox" id="youtube" aria-label="Block YouTube"><span class="switch-track"></span></label></div>
+              <div class="site-row"><span class="site-symbol media" aria-hidden="true">▤</span><span class="site-text"><span class="site-title">News &amp; media</span><span class="site-detail">U.S., Indian and international sites</span></span><label class="switch"><input type="checkbox" id="media" aria-label="Block news and media"><span class="switch-track"></span></label></div>
+              <div class="site-row"><span class="site-symbol shopping" aria-hidden="true">▱</span><span class="site-text"><span class="site-title">Shopping</span><span class="site-detail">Amazon, eBay, Flipkart and other stores</span></span><label class="switch"><input type="checkbox" id="shopping" aria-label="Block shopping"><span class="switch-track"></span></label></div>
+              <div class="site-row"><span class="site-symbol reviews" aria-hidden="true">☆</span><span class="site-text"><span class="site-title">Reviews &amp; dining</span><span class="site-detail">Yelp, Tripadvisor, OpenTable and more</span></span><label class="switch"><input type="checkbox" id="reviews" aria-label="Block reviews and dining"><span class="switch-track"></span></label></div>
+            </div>
+            <p class="field-help">Category blocking uses the lists below. Add any missing site, then save.</p>
+            <details class="site-editor" id="youtube-editor">
+              <summary>YouTube video filter</summary>
+              <p class="field-help">Open a video link directly. Work videos keep only the player and playback controls. Feeds, search pages, comments, recommendations, Shorts, and autoplay are blocked. Ads within videos may still play.</p>
+              <div class="field"><label class="field-label" for="youtube-mode">YouTube behavior</label><select id="youtube-mode"><option value="work">Allow work videos in video-only mode</option><option value="block">Block all YouTube videos</option></select></div>
+              <div class="field"><label class="field-label" for="youtube-scope">Videos to allow</label><select id="youtube-scope"><option value="openai">Official OpenAI videos</option><option value="developer">AI and software-development topics</option></select></div>
+              <p class="field-help">Uses YouTube’s video title and channel. Comedy and food titles are blocked. Unknown videos stay blocked. Topic matching can make mistakes; use the list below for specific exceptions.</p>
+              <div class="field"><label class="field-label" for="youtube-approved-videos">Approved video links (one per line)</label><textarea id="youtube-approved-videos" rows="4" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea></div>
+              <p class="field-help">Up to 100 videos. These exact videos are allowed regardless of topic. The initial list includes the OpenAI DevDay 2023 and 2025 keynotes.</p>
+            </details>
+            <details class="site-editor" id="media-editor">
+              <summary>Media sites <span class="muted" id="media-count"></span></summary>
+              <p class="field-help">Add the full U.S., Indian and international list while keeping your own sites.</p>
+              <button class="secondary" id="media-add-recommended" type="button">Add recommended media sites</button>
+              <ul class="domain-list" id="media-domain-list" aria-label="Media blocklist"></ul>
+              <label class="field-label" for="media-new-domain">Add a media site</label>
+              <div class="add-domain-row"><input id="media-new-domain" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a website address" aria-describedby="media-domain-help"><button class="secondary" id="media-add-domain" type="button">Add site <span aria-hidden="true">+</span></button></div>
+              <p class="field-help" id="media-domain-help">Your browser asks for access to new sites when you save.</p>
+              <p class="message" id="media-domain-message" role="status" aria-live="polite"></p>
+            </details>
+            <details class="site-editor" id="shopping-editor">
+              <summary>Shopping sites <span class="muted" id="shopping-count"></span></summary>
+              <ul class="domain-list" id="shopping-domain-list" aria-label="Shopping blocklist"></ul>
+              <label class="field-label" for="shopping-new-domain">Add a shopping site</label>
+              <div class="add-domain-row"><input id="shopping-new-domain" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a website address" aria-describedby="shopping-domain-help"><button class="secondary" id="shopping-add-domain" type="button">Add site <span aria-hidden="true">+</span></button></div>
+              <p class="field-help" id="shopping-domain-help">Amazon shopping is blocked. AWS and Amazon developer sites remain available.</p>
+              <p class="message" id="shopping-domain-message" role="status" aria-live="polite"></p>
+            </details>
+            <details class="site-editor" id="reviews-editor">
+              <summary>Review &amp; dining sites <span class="muted" id="reviews-count"></span></summary>
+              <ul class="domain-list" id="reviews-domain-list" aria-label="Reviews and dining blocklist"></ul>
+              <label class="field-label" for="reviews-new-domain">Add a review or dining site</label>
+              <div class="add-domain-row"><input id="reviews-new-domain" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a website address" aria-describedby="reviews-domain-help"><button class="secondary" id="reviews-add-domain" type="button">Add site <span aria-hidden="true">+</span></button></div>
+              <p class="field-help" id="reviews-domain-help">Includes restaurant reviews, travel reviews, and restaurant booking sites.</p>
+              <p class="message" id="reviews-domain-message" role="status" aria-live="polite"></p>
+            </details>
+          </section>
+          <div class="save-bar"><button class="primary" id="save" type="submit">Save changes <span aria-hidden="true">↗</span></button><p class="message" id="message" role="status" aria-live="polite"></p></div>
+        </fieldset>
+        <p class="message" id="load-error" role="alert"></p>
+      </form>
+    <p><a href="feedback.html" class="text-button">Review and export video feedback</a></p>
+  </main>
+    <details class="license" id="license">
+      <summary>MIT License</summary>
+      <p>Copyright (c) 2026 amitmodi</p>
+      <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+      <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+      <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+    </details>
+    <footer class="settings-footer"><span class="footer-note">Settings saved in this browser.</span><span class="footer-note" id="extension-version">Stay Focused</span></footer>
+  </div>
+</body>
+</html>

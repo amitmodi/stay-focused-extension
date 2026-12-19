@@ -1,0 +1,69 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "category",
+    "source_type",
+    "topic_fit",
+    "shorts_signal",
+    "reason"
+  ],
+  "properties": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "technical_tutorial",
+        "technical_talk",
+        "conference_session",
+        "launch_announcement",
+        "technical_interest",
+        "news",
+        "entertainment",
+        "other",
+        "uncertain",
+        "podcast"
+      ]
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "technical",
+        "general",
+        "uncertain"
+      ]
+    },
+    "topic_fit": {
+      "type": "string",
+      "enum": [
+        "in_field",
+        "adjacent",
+        "outside",
+        "uncertain"
+      ]
+    },
+    "shorts_signal": {
+      "type": "string",
+      "enum": [
+        "present",
+        "absent",
+        "unknown"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "work_instruction",
+        "technical_session",
+        "product_launch",
+        "technical_curiosity",
+        "outside_work_topics",
+        "source_unclear",
+        "news_or_commentary",
+        "off_topic",
+        "mixed_content",
+        "insufficient_metadata",
+        "podcast_or_interview"
+      ]
+    }
+  }
+}

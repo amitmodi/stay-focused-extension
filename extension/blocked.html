@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get back to work · Stay Focused</title>
+  <link rel="icon" href="icons/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="feedback-ui.js" defer></script>
+  <script type="module" src="blocked.js"></script>
+</head>
+<body class="reminder-page">
+  <header class="page-header">
+    <div class="brand"><img src="icons/mark.svg" alt="">Stay Focused</div>
+    <span class="status-pill" id="protection-status"><span class="status-dot"></span><span id="protection-label">Work reminder</span></span>
+  </header>
+  <main class="reminder-main">
+    <div class="focus-art" aria-hidden="true"><img src="icons/mark.svg" alt=""><span class="orbit-dot"></span></div>
+    <h1 class="reminder-title">Get back<br><em>to work.</em></h1>
+    <p class="reminder-copy" id="reminder">Close this site and return to your task.</p>
+    <div class="intention-card">
+      <span class="eyebrow">Current task</span>
+      <p id="current-focus">No task set.</p>
+    </div>
+    <div class="reminder-actions">
+      <button class="primary" id="back-to-work" type="button">Back to work <span aria-hidden="true">↗</span></button>
+      <button class="text-button" id="edit-focus" type="button">Set task</button>
+      <button class="text-button" id="work-news" type="button" hidden>Need this news site for work?</button>
+    </div>
+    <p class="message" id="message" role="status" aria-live="polite"></p>
+    <div id="video-feedback"></div>
+    <p id="feedback-reports-link" hidden><a href="feedback.html" class="text-button">Review saved feedback</a></p>
+  </main>
+  <footer class="reminder-footer">
+    <span class="blocked-site"><svg class="tiny-lock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3.5" y="7" width="9" height="7" rx="1.5"/><path d="M5.5 7V4.5a2.5 2.5 0 0 1 5 0V7"/></svg><span id="blocked-site">Stay Focused</span></span>
+  </footer>
+</body>
+</html>

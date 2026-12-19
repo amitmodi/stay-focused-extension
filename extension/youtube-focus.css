@@ -1,0 +1,46 @@
+/* Hide the page before scripts run, including while the video is being checked. */
+html:not([data-stay-focused-youtube="off"]) body,
+html:not([data-stay-focused-youtube="off"]) body * { visibility: hidden !important; }
+html:not([data-stay-focused-youtube="off"]) { background: #111713 !important; }
+html:not([data-stay-focused-youtube])::before {
+  content: "Checking this video…"; position: fixed; inset: 0; display: grid;
+  place-items: center; color: #f5f3e9; background: #111713;
+  font: 18px system-ui, sans-serif; z-index: 2147483647;
+}
+html[data-stay-focused-youtube="allowed"] [data-stay-focused-player-ancestor] {
+  /* YouTube checks ancestor visibility before initializing playback. Keep the
+     player branch visible while every other descendant remains hidden. */
+  visibility: visible !important; transform: none !important; contain: none !important; overflow: visible !important;
+}
+html[data-stay-focused-youtube="allowed"] #movie_player {
+  visibility: visible !important; position: fixed !important; inset: 0 !important;
+  width: 100vw !important; height: 100vh !important; max-width: none !important;
+  max-height: none !important; margin: 0 !important; z-index: 2147483000 !important;
+  background: #000 !important;
+}
+html[data-stay-focused-youtube="allowed"] #movie_player * { visibility: visible !important; }
+html[data-stay-focused-youtube="allowed"] #movie_player video {
+  width: 100% !important; height: 100% !important; left: 0 !important; top: 0 !important;
+  object-fit: contain !important;
+}
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-next-button,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-prev-button,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-miniplayer-button,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-size-button,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-remote-button,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-autonav-toggle-button-container,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-autonav-endscreen-countdown-container,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-endscreen-content,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-pause-overlay,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-videowall-still,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-ce-element,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-cards-button,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-cards-teaser,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-title,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-youtube-button,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-watermark,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-share-button,
+html[data-stay-focused-youtube="allowed"] #movie_player .ytp-watch-later-button {
+  display: none !important; visibility: hidden !important; pointer-events: none !important;
+}
+html[data-stay-focused-youtube="allowed"] body { overflow: hidden !important; }

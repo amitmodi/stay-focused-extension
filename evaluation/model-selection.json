@@ -1,0 +1,10 @@
+{
+  "selected_model": "xai.grok-4.6",
+  "provider": "OCI Generative AI",
+  "selected_on": "2026-12-12",
+  "policy_version": "youtube-focus-v3",
+  "pilot_gate_passed": false,
+  "deployment_status": "Live cloud endpoint and browser integration are not deployed.",
+  "feedback_method": "Explicit decisions with per-video corrections. No automatic model retraining.",
+  "feedback_storage": "Explicit reports stay in browser-local storage until exported. No general viewing history or automatic Langfuse upload."
+}

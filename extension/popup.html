@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stay Focused</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup-page">
+  <main class="popup-wrap">
+    <header class="popup-header">
+      <div class="brand"><img src="icons/mark.svg" alt="">Stay Focused</div>
+      <span class="status-pill" id="status"><span class="status-dot"></span><span id="status-label">Checking…</span></span>
+    </header>
+    <h1 class="popup-title">Site blocking</h1>
+    <p class="popup-subtitle" id="summary">Blocked sites show your work reminder.</p>
+    <form class="popup-focus" id="focus-form">
+      <label class="field-label" for="focus">Current task</label>
+      <div class="focus-input-row"><input id="focus" type="text" maxlength="160" placeholder="e.g. Finish the project proposal" autocomplete="off" disabled><button class="primary" id="save-focus" type="submit" disabled>Save</button></div>
+      <p class="message" id="focus-message" role="status" aria-live="polite"></p>
+    </form>
+    <section class="popup-protection" aria-labelledby="protected-heading">
+      <div class="section-heading"><h2 class="eyebrow" id="protected-heading">Sites</h2><span class="eyebrow">Status</span></div>
+      <div class="site-row"><span class="site-symbol linkedin" aria-hidden="true">in</span><span class="site-text"><span class="site-title">LinkedIn</span><span class="site-detail" id="linkedin-description">linkedin.com</span><button class="text-button" id="linkedin-today" type="button" disabled>Allow LinkedIn today</button></span><span class="site-state" id="linkedin-state">…</span></div>
+      <div class="site-row"><span class="site-symbol youtube" aria-hidden="true">▶</span><span class="site-text"><span class="site-title">YouTube</span><span class="site-detail" id="youtube-description">Videos and Shorts</span><button class="text-button" id="youtube-today" type="button" disabled>Allow YouTube today</button></span><span class="site-state" id="youtube-state">…</span></div>
+      <div class="site-row"><span class="site-symbol media" aria-hidden="true">▤</span><span class="site-text"><span class="site-title">News &amp; media</span><span class="site-detail" id="media-description">CNN, NYTimes, WSJ</span><button class="text-button" id="media-today" type="button" disabled>Allow a news site today</button></span><span class="site-state" id="media-state">…</span></div>
+      <div class="site-row"><span class="site-symbol shopping" aria-hidden="true">▱</span><span class="site-text"><span class="site-title">Shopping</span><span class="site-detail" id="shopping-description">Amazon, eBay, Flipkart and more</span></span><span class="site-state" id="shopping-state">…</span></div>
+      <div class="site-row"><span class="site-symbol reviews" aria-hidden="true">☆</span><span class="site-text"><span class="site-title">Reviews &amp; dining</span><span class="site-detail" id="reviews-description">Yelp, Tripadvisor and more</span></span><span class="site-state" id="reviews-state">…</span></div>
+    </section>
+    <p class="message popup-error" id="message" role="status" aria-live="polite"></p>
+    <footer class="popup-bottom"><span class="footer-note" id="extension-version">Settings saved on this device.</span><button class="popup-settings" id="settings" type="button">Settings <span aria-hidden="true">↗</span></button></footer>
+  </main>
+</body>
+</html>

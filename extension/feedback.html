@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your video feedback · Stay Focused</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="feedback.js"></script>
+</head>
+<body class="settings-page feedback-page">
+  <main class="settings-shell">
+    <h1>Your video feedback</h1>
+    <p>Only videos you explicitly report are saved here. Export these examples to review and improve the filter. Reports have not been uploaded to a model or Langfuse.</p>
+    <div class="reminder-actions"><button id="export-feedback" class="primary" type="button">Export feedback</button><a href="options.html" class="text-button">Settings</a></div>
+    <p id="feedback-status" role="status" aria-live="polite"></p>
+    <div id="feedback-list"></div>
+  </main>
+</body>
+</html>

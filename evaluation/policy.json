@@ -1,0 +1,40 @@
+{
+  "version": "youtube-focus-v3",
+  "prompt_file": "prompts/classify-v3.txt",
+  "schema_file": "schema-v3.json",
+  "contracts_file": "focus-contracts-v3.json",
+  "focus_profile": "AI, agents, software development and cloud; adjacent topics that help you build, use or evaluate these technologies.",
+  "focus_decision": "Technical source plus an in-field or adjacent topic plus practitioner information, a technical session or an original product launch. General technical curiosity/history is blocked. No per-video task entry is required. Podcasts and conversational interviews are blocked even when technical.",
+  "duration_hint": "A known positive runtime below 60 seconds suggests a Short/reel, but does not prove it. Otherwise eligible videos require a regular-format check before allowing. Confirmed Shorts remain blocked at any duration; 60 seconds or longer does not establish regular format.",
+  "review_mode": "assisted",
+  "review_decision": "This pilot uses assisted labels. Report agreement separately from independent assessments.",
+  "models": [
+    "xai.grok-4.6",
+    "xai.grok-4.7"
+  ],
+  "dataset_target": {
+    "eligible": 35,
+    "news": 25,
+    "entertainment": 15,
+    "shorts": 15,
+    "uncertain": 10
+  },
+  "development_cases": 60,
+  "holdout_cases": 40,
+  "release_gate": {
+    "minimum_human_labels": 100,
+    "accuracy": 0.95,
+    "forbidden_false_allows": 0,
+    "eligible_approval_recall": 0.9
+  },
+  "session_idle_minutes": 30,
+  "max_completion_tokens": 700,
+  "max_calls_per_run": 200,
+  "max_request_seconds": 45,
+  "langfuse": {
+    "base_url": "https://cloud.langfuse.com",
+    "project_name": "Stay Focused"
+  },
+  "status": "evaluation_only_not_connected_to_extension",
+  "podcast_decision": "Exclude podcasts during work, including technical interviews. Preserve earlier reviews."
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News for work · Stay Focused</title>
+  <link rel="icon" href="icons/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="work-news.js"></script>
+</head>
+<body class="work-news-page">
+  <header class="page-header"><div class="brand"><img src="icons/mark.svg" alt="">Stay Focused</div><span class="status-pill">Today only</span></header>
+  <main class="work-news-wrap">
+    <h1>News for work</h1>
+    <p class="work-news-intro">Allow a news website until midnight. Other news sites stay blocked.</p>
+    <form class="work-news-card" id="work-news-form">
+      <label class="field-label" for="work-link">Article link or news website</label>
+      <input id="work-link" type="text" maxlength="4096" autocomplete="off" spellcheck="false" placeholder="Paste your article link here" aria-describedby="site-preview" disabled>
+      <p class="field-help" id="site-preview">Works with SiliconANGLE, TechCrunch, VentureBeat, and other sites on your media list.</p>
+      <button class="primary" id="allow-and-open" type="submit" disabled>Allow until midnight &amp; open</button>
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </form>
+    <section class="work-news-allowed" aria-labelledby="allowed-heading">
+      <h2 id="allowed-heading">Allowed today</h2>
+      <p class="field-help" id="no-allowed-sites">No news sites are allowed yet.</p>
+      <ul id="allowed-sites" aria-label="News sites allowed today"></ul>
+    </section>
+    <footer class="work-news-footer"><a href="options.html">Blocking settings</a><span id="extension-version" class="footer-note"></span></footer>
+  </main>
+</body>
+</html>
