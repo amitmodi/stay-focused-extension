@@ -13,6 +13,7 @@ Keep a private copy for each browser and build. Record the commit, browser versi
 - [ ] [Amazon](https://www.amazon.com/), [Yelp](https://www.yelp.com/) and [LinkedIn](https://www.linkedin.com/feed/) each show the reminder.
 - [ ] [AWS](https://aws.amazon.com/) opens normally.
 - [ ] [YouTube Home](https://www.youtube.com/) and [Shorts](https://www.youtube.com/shorts/) both show the reminder.
+- [ ] Enter `https://www.youtube.com/` and `https://timesofindia.indiatimes.com/us` directly in the address bar in separate new tabs. Repeat both checks. Each tab must show **Get back to work** and the **Back to work** button. A blank tab fails this check.
 - [ ] Play [OpenAI DevDay](https://www.youtube.com/watch?v=U9mJuUkhUzk). The keynote plays for at least five seconds with no feed, recommendations or comments. Seek near the end and confirm the next video never starts.
 - [ ] Use **Allow a news site today** for TechCrunch. Confirm it opens while CNN stays blocked. Choose **Block now** beside TechCrunch and confirm the reminder returns.
 

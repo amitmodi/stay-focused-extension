@@ -14,6 +14,7 @@ For three successive changes, record elapsed time from issue acceptance to a ver
 
 ## Product and operations
 
+- [ ] Fix intermittent blank tabs in Safari after direct address entry. Compare repeated visits to YouTube Home and Times of India with clicks on the same links. Both paths must show the work reminder without revealing the blocked page.
 - [ ] Connect a masked cloud classifier behind a backend. Keep credentials out of browser code. Validate latency, model fallback and blocking behavior during outages.
 - [ ] Improve detection of Shorts opened through regular watch links. Test podcasts, interviews and technical content outside the user's work goals.
 - [ ] Evaluate corrected decisions against a separate holdout. Preserve the original labels and distinguish assisted review from independent review.

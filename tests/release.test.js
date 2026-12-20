@@ -31,6 +31,7 @@ test("each browser build ships a fresh versioned checklist and verification reje
     assert.ok(blank.includes(browser + " 9.8.7"));
     assert.match(blank, /- \[ \]/);
     assert.doesNotMatch(blank, /- \[x\]/i);
+    assert.match(blank, /^- \[ \] .*address bar.*blank tab.*fail/im);
     for (const link of ["techcrunch.com/", "timesofindia.indiatimes.com/us", "www.amazon.com/",
       "aws.amazon.com/", "www.youtube.com/watch?v=U9mJuUkhUzk", "www.youtube.com/shorts/"]) {
       assert.ok(blank.includes("https://" + link), "Missing release check for " + link);
