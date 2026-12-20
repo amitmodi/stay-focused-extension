@@ -118,8 +118,8 @@ int main(int argc, const char *argv[]) {
         loadPage(page, context.optionsPageURL, pageProbe);
         NSDictionary *state = javascript(page, @"const {send}=await import('./lib/platform.js'); return await send('GET_STATE');");
         check([state[@"activeDomains"] count] == 190 && [state[@"missingDomains"] count] == 0, [NSString stringWithFormat:@"All 190 domains active: %@", state]);
-        check([javascript(page, @"return (await browser.declarativeNetRequest.getDynamicRules()).length;") integerValue] == 194, @"WebKit accepted 194 dynamic rules including video navigation exceptions");
-        puts("PASS: WebKit parses the app bundle and runs the real module worker, permissions, messaging, storage, and 194 dynamic rules.");
+        check([javascript(page, @"return (await browser.declarativeNetRequest.getDynamicRules()).length;") integerValue] == 195, @"WebKit accepted 195 dynamic rules including work and video exceptions");
+        puts("PASS: WebKit parses the app bundle and runs the real module worker, permissions, messaging, storage, and 195 dynamic rules.");
 
         javascript(page, @"const {send}=await import('./lib/platform.js'); const state=await send('GET_STATE'); state.settings.focus='Finish the Safari port'; await send('SAVE_SETTINGS',{settings:state.settings}); return true;");
         loadPage(page, context.optionsPageURL, pageProbe);
@@ -138,6 +138,16 @@ int main(int argc, const char *argv[]) {
             check([javascript(page, @"const {send}=await import('./lib/platform.js'); return (await send('GET_STATE')).settings.focus;") isEqual:@"Finish the Safari port"], @"Personal task available on reminder page");
             printf("PASS: WebKit redirect and reminder: %s\n", url.UTF8String);
         }
+
+        // A declaration in the rule JSON alone doesn't prove that WebKit
+        // applies the AWS exclusion on a real top-level navigation.
+        webProbe.finished = NO; webProbe.committed = NO; webProbe.redirect = nil; webProbe.failure = nil;
+        [web loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:@"https://aws.amazon.com/"]]];
+        waitFor(^BOOL { return webProbe.committed || webProbe.redirect || webProbe.failure; }, @"AWS navigation");
+        check(!webProbe.redirect, @"AWS must bypass the Amazon shopping redirect");
+        check(webProbe.committed && [web.URL.host isEqualToString:@"aws.amazon.com"], @"AWS work page commits in WebKit");
+        [web stopLoading];
+        puts("PASS: AWS opens while Amazon shopping remains blocked.");
 
         // loadHTMLString(baseURL:) injects JS but does not load this manifest's
         // CSS in WebKit. Use a real origin navigation to exercise both, then

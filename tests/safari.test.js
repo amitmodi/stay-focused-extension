@@ -21,7 +21,8 @@ test("Safari manifest retains scoped permissions and shared entry points without
 
 test("Safari redirects use a query-free resource path and retain Amazon work exclusions", () => {
   const origin = "safari-web-extension://43AB74A1-0AD8-4025-B690-75D68F028459/";
-  const rules = buildRules(blockedDomains(defaults()), (path) => origin + path);
+  const rules = buildRules(blockedDomains(defaults()), (path) => origin + path)
+    .filter((rule) => rule.action.type === "redirect");
   assert.equal(rules.length, 190);
   for (const rule of rules) {
     assert.equal(rule.action.redirect.url, undefined);
@@ -32,6 +33,23 @@ test("Safari redirects use a query-free resource path and retain Amazon work exc
     assert.deepEqual(rule.condition.resourceTypes, ["main_frame"]);
   }
   assert.deepEqual(rules.find((rule) => rule.condition.requestDomains[0] === "amazon.com").condition.excludedRequestDomains, ["aws.amazon.com", "developer.amazon.com"]);
+});
+
+test("Safari explicitly allows Amazon work hosts while more specific user blocks win", () => {
+  const safari = (path) => "safari-web-extension://test/" + path;
+  const allow = (rules) => rules.find((rule) => rule.action.type === "allow");
+  const rules = buildRules(["amazon.com", "private.aws.amazon.com"], safari);
+  const work = allow(rules);
+  assert.ok(work);
+  assert.deepEqual(work.condition, {
+    requestDomains: ["aws.amazon.com", "developer.amazon.com"], resourceTypes: ["main_frame"],
+  });
+  assert.ok(work.priority > rules.find((rule) => rule.condition.requestDomains[0] === "amazon.com").priority);
+  assert.ok(work.priority < rules.find((rule) => rule.condition.requestDomains[0] === "private.aws.amazon.com").priority);
+  assert.deepEqual(allow(buildRules(["amazon.com", "aws.amazon.com"], safari)).condition.requestDomains, ["developer.amazon.com"]);
+  assert.equal(allow(buildRules(["amazon.com", "aws.amazon.com", "developer.amazon.com"], safari)), undefined);
+  assert.equal(allow(buildRules(["amazon.in"], safari)), undefined);
+  assert.equal(allow(buildRules(["amazon.com"], (path) => "chrome-extension://test/" + path)), undefined);
 });
 
 test("Chrome redirects retain their domain labels without recording the visited URL", () => {

@@ -19,6 +19,16 @@ export function buildRules(domains, getURL, settings) {
       ...(excludedSubdomains(domain).length ? { excludedRequestDomains: excludedSubdomains(domain) } : {}),
     },
   }));
+  // WebKit can still redirect excludedRequestDomains on the Amazon rule.
+  // Outrank the shopping rule (2), but respect explicit work-site blocks
+  // and more specific subdomains (4+).
+  if (safari && domains.includes("amazon.com")) {
+    const workHosts = excludedSubdomains("amazon.com").filter((host) => !domains.includes(host));
+    if (workHosts.length) rules.push({
+      id: 100005, priority: 3, action: { type: "allow" },
+      condition: { requestDomains: workHosts, resourceTypes: ["main_frame"] },
+    });
+  }
   if (settings?.youtubeMode === "work") {
     // urlFilter works in both browsers without incompatible regex dialects or
     // Chrome's compiled-regex limit. Exact IDs are validated by the worker while
