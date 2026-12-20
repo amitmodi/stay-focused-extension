@@ -128,7 +128,9 @@ int main(int argc, const char *argv[]) {
         // Use a regular browsing view to exercise WebKit's actual redirect engine.
         // Capture the extension URL, then load it using the extension configuration
         // as a browser must do when crossing from a web origin to an extension.
-        for (NSString *url in @[@"https://timesofindia.indiatimes.com/us", @"https://www.cnn.com/", @"https://www.amazon.com/", @"https://www.theinformation.com/", @"https://www.yelp.com/", @"https://www.linkedin.com/feed/", @"https://www.youtube.com/"]) {
+        for (NSString *url in @[@"https://timesofindia.indiatimes.com/us", @"https://www.cnn.com/", @"https://techcrunch.com/",
+                                @"https://www.amazon.com/", @"https://www.theinformation.com/", @"https://www.yelp.com/",
+                                @"https://www.linkedin.com/feed/", @"https://www.youtube.com/", @"https://www.youtube.com/shorts/"]) {
             loadPage(web, [NSURL URLWithString:url], webProbe);
             check([webProbe.redirect.path isEqualToString:@"/blocked.html"], [NSString stringWithFormat:@"Expected work reminder for %@; redirect=%@, actual=%@, context errors=%@", url, webProbe.redirect, web.URL, context.errors]);
             loadPage(page, webProbe.redirect, pageProbe);

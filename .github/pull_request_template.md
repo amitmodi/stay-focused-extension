@@ -10,6 +10,8 @@ List changes to site access, outbound requests, stored data, logs and build inpu
 
 List the commands run, results, browser coverage and any gaps.
 
+For releases, report the result of `docs/release-checklist.md` for each installed browser. Mark incomplete checks as pending and hold rollout until both browsers pass.
+
 ## Rollback
 
 Describe the revert and any settings migration implications.

@@ -140,10 +140,16 @@ jobs:
           npm run package:safari
           node scripts/verify-packages.mjs --app
           npm run test:webkit
+      - name: Show the manual release checks for both installed browsers
+        run: |
+          for checklist in dist/stay-focused-*-checklist.md; do
+            cat "$checklist" >> "$GITHUB_STEP_SUMMARY"
+            echo >> "$GITHUB_STEP_SUMMARY"
+          done
       - name: Record package checksums
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == true
         working-directory: dist
-        run: shasum -a 256 stay-focused-*.zip > SHA256SUMS
+        run: shasum -a 256 stay-focused-*.zip stay-focused-*-checklist.md > SHA256SUMS
       - name: Retain private builds after merge
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.repository.private == true
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -151,6 +157,7 @@ jobs:
           name: stay-focused-${{ github.sha }}
           path: |
             dist/stay-focused-*.zip
+            dist/stay-focused-*-checklist.md
             dist/SHA256SUMS
           if-no-files-found: error
           retention-days: 7

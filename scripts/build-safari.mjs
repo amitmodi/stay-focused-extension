@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { resolve, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { prepareSafariResources, APP_ID, EXTENSION_ID, MACOS_MIN_VERSION } from "./lib/safari.mjs";
+import { writeReleaseChecklist } from "./lib/release-checklist.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const dist = join(root, "dist");
@@ -99,6 +100,7 @@ try {
     run("ditto", ["-c", "-k", "--norsrc", "--noextattr", "--noacl", "--keepParent", appDestination, appZip]);
     console.log(`Safari app: ${appDestination}\nSafari app ZIP: ${appZip}\nSignature and universal binaries verified. Enable the extension in Safari to test actual blocking.`);
   }
+  await writeReleaseChecklist(dist, "Safari", manifest.version);
 } finally {
   await rm(staging, { recursive: true, force: true });
 }

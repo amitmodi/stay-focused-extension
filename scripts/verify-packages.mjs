@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { resources } from "./lib/resources.mjs";
 import { safariManifest } from "./lib/safari.mjs";
+import { releaseChecklist } from "./lib/release-checklist.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const manifest = JSON.parse(await readFile(join(root, "extension/manifest.json"), "utf8"));
@@ -27,6 +28,12 @@ function verify(kind, expected) {
     assert.ok(actual.equals(bytes), "Archive differs from reviewed build input: " + name);
   }
   console.log("Verified " + files.length + " files in " + kind + " " + manifest.version);
+}
+
+for (const browser of ["Chrome", "Safari"]) {
+  const { path, text } = await releaseChecklist(dist, browser, manifest.version);
+  assert.ok(await readFile(path, "utf8") === text, "Incorrect or edited release checklist for " + browser);
+  console.log("Verified blank release checklist for " + browser + " " + manifest.version);
 }
 
 verify("chrome", chrome);

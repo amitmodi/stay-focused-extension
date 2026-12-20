@@ -32,6 +32,10 @@ The local build targets macOS 14.2+ and Safari 17.2+. Use a Mac with Node.js 22 
 
 This build is for local development. Store distribution, signing with a developer identity and notarization are separate steps.
 
+## Check every release
+
+Each build writes a [functional checklist](docs/release-checklist.md) beside its ZIP in `dist/`. Package verification checks both blank copies against the template and the extension version. Copy each checklist before testing. Complete one in Chrome and one in Safari on the installed builds before rollout. Record any failed or untested steps privately.
+
 ## Privacy
 
 Each browser stores its own settings, exceptions and explicit feedback. The extension keeps no general viewing log. For eligible direct video checks, it requests public title and channel metadata from YouTube's oEmbed endpoint with cookies omitted. The extension requests site permissions for blocking and optional access for additional domains you add.
