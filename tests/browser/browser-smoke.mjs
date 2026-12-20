@@ -60,7 +60,8 @@ try {
     await page.goto(url, { waitUntil: "domcontentloaded" }).catch((error) => {
       if (!/ERR_ABORTED|interrupted by another navigation/.test(error.message)) throw error;
     });
-    await waitForReminder(page, base);
+    try { await waitForReminder(page, base); }
+    catch (error) { throw new Error("Missing work reminder for " + new URL(url).hostname, { cause: error }); }
     await expectText(page, "#protection-label", "Site blocked");
     return page;
   };
@@ -176,6 +177,11 @@ try {
   await options.screenshot({ path: join(results, "settings-mobile.png"), fullPage: true });
   await options.setViewportSize({ width: 1280, height: 900 });
 
+  // Work mode lets short links reach the video check. Serve an inert document
+  // so the extension must reject this invalid ID without a live YouTube redirect.
+  await context.route("https://youtu.be/123", (route) => route.fulfill({
+    contentType: "text/html", body: "<!doctype html><title>Invalid short link</title>",
+  }));
   for (const url of ["https://www.linkedin.com/feed/", "https://m.youtube.com/shorts/123", "https://youtu.be/123", "https://edition.cnn.com/world", "https://nytimes.com/", "https://wsj.com/", "https://reuters.com/", "https://news.google.com/", "https://techcrunch.com/", "https://timesofindia.indiatimes.com/us", "https://economictimes.indiatimes.com/", "https://www.jagran.com/", "https://www.pinkvilla.com/", "https://www.latimes.com/", "https://www.amazon.com/", "https://www.amazon.in/", "https://www.flipkart.com/", "https://www.ebay.com/", "https://www.target.com/"]) {
     const page = await visitBlocked(url);
     assert.equal(await page.locator("#current-focus").textContent(), "Finish the project proposal");
